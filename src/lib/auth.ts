@@ -19,7 +19,10 @@ export const auth = betterAuth({
   secret:
     process.env.BETTER_AUTH_SECRET ||
     "lifepulse_better_auth_secret_2026_secure_key",
-  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
+  baseURL:
+    process.env.BETTER_AUTH_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "https://lifepulse-blood-donation-client.vercel.app",
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: false,
@@ -30,6 +33,8 @@ export const auth = betterAuth({
     "http://localhost:3001",
     "http://127.0.0.1:3000",
     "https://*.vercel.app",
+    "https://lifepulse-blood-donation-client.vercel.app",
+    "https://lifepulse-blood-donation-server.vercel.app",
     ...(process.env.NEXT_PUBLIC_APP_URL ? [process.env.NEXT_PUBLIC_APP_URL] : []),
   ],
   user: {

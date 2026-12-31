@@ -1,10 +1,15 @@
 import { authClient } from "@/lib/auth-client";
 
 export function getApiUrl(): string {
-  return (
-    process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
-    "http://localhost:5000"
-  );
+  const envUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+  if (envUrl && envUrl.startsWith("http")) return envUrl;
+  if (
+    typeof window !== "undefined" &&
+    window.location.hostname === "localhost"
+  ) {
+    return "http://localhost:5000";
+  }
+  return "https://lifepulse-blood-donation-server.vercel.app";
 }
 
 const JWT_STORAGE_KEY = "lifepulse_jwt_token";

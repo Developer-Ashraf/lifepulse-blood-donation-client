@@ -6,8 +6,8 @@ A modern, full-stack Blood Donation & Emergency Donor Network built with **Next.
 LifePulse connects voluntary blood donors with patients and hospitals in urgent need across all 64 districts and 497 upazilas of Bangladesh, providing seamless donor registration, role-based donation management, transparent organization funding, and an AI-powered blood donation assistant.
 
 ## Live URL
-- **Frontend Live Site:** *(To be updated upon Vercel deployment)*
-- **Backend API Server:** *(To be updated upon Vercel deployment)*
+- **Frontend Live Site:** https://lifepulse-blood-donation-client.vercel.app
+- **Backend API Server:** https://lifepulse-blood-donation-server.vercel.app
 
 ## Key Features
 - **Role-Based Access Control (Admin, Volunteer, Donor):**
