@@ -2,7 +2,13 @@ import { authClient } from "@/lib/auth-client";
 
 export function getApiUrl(): string {
   const envUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
-  if (envUrl && envUrl.startsWith("http")) return envUrl;
+  if (
+    envUrl &&
+    envUrl.startsWith("http") &&
+    !envUrl.includes("YOUR_SERVER_URL_HERE")
+  ) {
+    return envUrl;
+  }
   if (
     typeof window !== "undefined" &&
     window.location.hostname === "localhost"
